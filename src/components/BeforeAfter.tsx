@@ -44,13 +44,20 @@ export function BeforeAfter({ beforeSrc, afterSrc, beforeAlt, afterAlt }: Before
       >
         <div
           className="h-full bg-cover bg-center"
-          style={{ width: containerRef.current?.offsetWidth ?? "100%", backgroundImage: `url(${beforeSrc})` }}
+          style={{
+            width: containerRef.current?.offsetWidth ?? "100%",
+            backgroundImage: `url(${beforeSrc})`,
+          }}
           aria-label={beforeAlt}
         />
       </div>
 
-      <div className="pointer-events-none absolute top-4 left-4 rounded-full bg-navy/80 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-bone">Before</div>
-      <div className="pointer-events-none absolute top-4 right-4 rounded-full bg-bone/90 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-navy">After</div>
+      <div className="pointer-events-none absolute top-4 left-4 rounded-full bg-navy/80 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-bone">
+        Before
+      </div>
+      <div className="pointer-events-none absolute top-4 right-4 rounded-full bg-bone/90 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-navy">
+        After
+      </div>
 
       <div
         className="pointer-events-none absolute top-1/2 z-10 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-bone shadow-2xl ring-1 ring-navy/10"
