@@ -47,6 +47,8 @@ function TestimonialsPage() {
         title="5.0 stars."
         highlight="400+ verified reviews."
         description="Real homeowners and business owners across LA, the San Fernando Valley, and Ventura County — sharing what restoration done right looks like."
+        bgImage="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=1920&q=80&auto=format&fit=crop"
+        bgAlt="Father carrying child at home"
       >
         <div className="flex flex-col items-stretch gap-3 sm:flex-row">
           <CallButton size="md" />

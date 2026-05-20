@@ -54,17 +54,6 @@ export function Header() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="hidden flex-col items-end leading-tight md:flex">
-              <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink/40">
-                24/7 Hotline
-              </span>
-              <a
-                href={SITE.tel}
-                className="text-base font-bold text-ink hover:text-emergency transition-colors"
-              >
-                {SITE.phone}
-              </a>
-            </div>
             <Link
               to="/schedule"
               className="hidden rounded-full border border-ink/15 px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-ink transition-colors hover:bg-ink hover:text-bone md:inline-flex"

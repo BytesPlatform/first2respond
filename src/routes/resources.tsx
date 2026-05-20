@@ -159,6 +159,8 @@ function ResourcesPage() {
         title="The information we wish"
         highlight="every homeowner had."
         description="Free guides, emergency checklists, and insurance walkthroughs — written by IICRC-certified technicians, not marketers. Bookmark it for the day you wish you didn't need it."
+        bgImage="https://images.unsplash.com/photo-1769776400238-cd24612240ea?w=1920&q=80&auto=format&fit=crop"
+        bgAlt="Magnifying glass over a wooden house model"
       >
         <div className="flex flex-col items-stretch gap-3 sm:flex-row">
           <CallButton size="md" />

@@ -346,6 +346,25 @@
   transform: scale(1);
 }
 
+/* Word-by-word reveal — drops in cascade when ancestor [data-reveal="in"] activates */
+.word-rise {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.35em);
+  filter: blur(6px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.6s ease-out;
+  transition-delay: var(--wd, 0s);
+  will-change: opacity, transform, filter;
+}
+[data-reveal="in"] .word-rise {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
 /* Animated vertical line for the Process timeline */
 .timeline-line {
   transform: scaleY(0);
@@ -458,7 +477,9 @@
   .reveal-item,
   [data-reveal="in"] .reveal-item,
   .timeline-line,
-  [data-reveal="in"] .timeline-line {
+  [data-reveal="in"] .timeline-line,
+  .word-rise,
+  [data-reveal="in"] .word-rise {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
