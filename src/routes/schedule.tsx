@@ -57,6 +57,8 @@ function SchedulePage() {
         title="Pick a window."
         highlight="We'll call you back."
         description="Great for non-emergencies, second opinions, insurance questions, and free estimates. Active emergency? Call us directly — we dispatch the moment you hang up."
+        bgImage="https://images.unsplash.com/photo-1642417188964-870c08705ef3?w=1920&q=80&auto=format&fit=crop"
+        bgAlt="Calendar on a tablet"
       >
         <div className="flex flex-col items-stretch gap-3 sm:flex-row">
           <CallButton size="md" label="Active Emergency? Call 24/7" />

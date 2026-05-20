@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import heroImg from "@/assets/hero-cinematic.jpg";
 import beforeKitchen from "@/assets/before-kitchen.jpg";
 import afterKitchen from "@/assets/after-kitchen.jpg";
-import teamDoc from "@/assets/team-doc.jpg";
+import teamDoc from "@/assets/team_photo.webp";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import {
@@ -18,6 +18,7 @@ import { ServiceCard } from "@/components/site/ServiceCard";
 import { FAQList } from "@/components/site/FAQList";
 import { CarrierGrid } from "@/components/site/CarrierGrid";
 import { Reveal } from "@/components/site/Reveal";
+import { RevealHeading } from "@/components/site/RevealHeading";
 import { SITE } from "@/lib/site";
 import { SERVICES, SECONDARY_SERVICES } from "@/data/services";
 import { REVIEWS } from "@/data/testimonials";
@@ -71,6 +72,7 @@ function Home() {
       <TrustStats />
       <ServicesSection />
       <BeforeAfterSection />
+      <AnatomyOfResponse />
       <Process />
       <Insurance />
       <WhyUs />
@@ -94,6 +96,30 @@ function Home() {
 
 /* ───────────────────────── Hero ───────────────────────── */
 function Hero() {
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const el = imgRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    let lastY = -1;
+    const apply = () => {
+      raf = 0;
+      el.style.transform = `translate3d(0, ${lastY * 0.25}px, 0) scale(1.12)`;
+    };
+    const onScroll = () => {
+      lastY = window.scrollY;
+      if (!raf) raf = requestAnimationFrame(apply);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
     <section
       id="top"
@@ -101,9 +127,11 @@ function Hero() {
     >
       <div className="absolute inset-0 z-0">
         <img
+          ref={imgRef}
           src={heroImg}
           alt="Restoration response truck arriving at a luxury California home at blue hour"
-          className="size-full scale-[1.04] object-cover animate-fade-in"
+          className="size-full object-cover animate-fade-in"
+          style={{ transform: "translate3d(0, 0, 0) scale(1.12)" }}
           width={1920}
           height={1280}
         />
@@ -113,129 +141,56 @@ function Hero() {
         <div className="bg-grain pointer-events-none absolute inset-0" />
       </div>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-10 px-6 pt-32 pb-20 lg:grid-cols-12 lg:gap-16 lg:pb-28">
-        <div className="lg:col-span-7">
-          <div className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-bone/15 glass-dark px-3.5 py-1.5">
-            <span className="size-2 animate-dot rounded-full bg-emergency" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-bone">
-              Dispatching now · Los Angeles & Valley
-            </span>
-          </div>
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-32 pb-20 lg:pb-28">
+        <h1
+          className="animate-fade-up font-serif text-[2.6rem] font-medium leading-[1.02] text-bone sm:text-6xl lg:text-[5.2rem]"
+          style={{ animationDelay: "0.08s" }}
+        >
+          When disaster hits,
+          <br />
+          <span className="gold-shimmer italic">your recovery</span> starts here.
+        </h1>
 
-          <h1
-            className="animate-fade-up mt-7 font-serif text-[2.6rem] font-medium leading-[1.02] text-bone sm:text-6xl lg:text-[5.2rem]"
-            style={{ animationDelay: "0.08s" }}
-          >
-            When disaster hits,
-            <br />
-            <span className="gold-shimmer italic">your recovery</span> starts here.
-          </h1>
+        <p
+          className="animate-fade-up mt-7 max-w-xl text-lg leading-relaxed text-bone/70 lg:text-xl"
+          style={{ animationDelay: "0.16s" }}
+        >
+          Emergency Restoration · Water · Fire · Mold · Sewage. A live specialist answers in
+          seconds. A fully-equipped crew is at your door inside 60 minutes — 24/7/365.
+        </p>
 
-          <p
-            className="animate-fade-up mt-7 max-w-xl text-lg leading-relaxed text-bone/70 lg:text-xl"
-            style={{ animationDelay: "0.16s" }}
+        <div
+          className="animate-fade-up mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
+          style={{ animationDelay: "0.24s" }}
+        >
+          <CallButton size="lg" />
+          <ScheduleButton variant="outline" />
+          <Link
+            to="/contact"
+            className="rounded-md border border-bone/25 px-7 py-4 text-center font-semibold text-bone transition-colors hover:bg-bone/10"
           >
-            Emergency Restoration · Water · Fire · Mold · Sewage. A live specialist answers in
-            seconds. A fully-equipped crew is at your door inside 60 minutes — 24/7/365.
-          </p>
-
-          <div
-            className="animate-fade-up mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
-            style={{ animationDelay: "0.24s" }}
-          >
-            <CallButton size="lg" />
-            <ScheduleButton variant="outline" />
-            <Link
-              to="/contact"
-              className="rounded-md border border-bone/25 px-7 py-4 text-center font-semibold text-bone transition-colors hover:bg-bone/10"
-            >
-              Free Estimate
-            </Link>
-          </div>
-
-          <div
-            className="animate-fade-up mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-bone/55"
-            style={{ animationDelay: "0.36s" }}
-          >
-            <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em]">
-              <span className="text-gold">★★★★★</span> 5.0 · 400+ Reviews
-            </span>
-            <Sep />
-            <span className="text-[11px] font-bold uppercase tracking-[0.18em]">
-              IICRC Certified
-            </span>
-            <Sep />
-            <span className="text-[11px] font-bold uppercase tracking-[0.18em]">EPA Lead-Safe</span>
-            <Sep />
-            <span className="text-[11px] font-bold uppercase tracking-[0.18em]">
-              Licensed & Insured
-            </span>
-          </div>
+            Free Estimate
+          </Link>
         </div>
 
-        <div className="hidden lg:col-span-5 lg:block">
-          <div className="animate-fade-up space-y-4 lg:pl-8" style={{ animationDelay: "0.4s" }}>
-            <FloatCard
-              live
-              label="Live Job"
-              title="Water extraction in progress"
-              meta="Calabasas · 47 min response"
-              tone="emergency"
-            />
-            <FloatCard
-              label="Today"
-              title="Mold clearance passed"
-              meta="Sherman Oaks · Day 8 of 8"
-              tone="sage"
-              delay="2s"
-            />
-            <FloatCard
-              label="Just Booked"
-              title="Fire mitigation dispatch"
-              meta="Encino · Crew en route"
-              tone="gold"
-              delay="4s"
-            />
-          </div>
+        <div
+          className="animate-fade-up mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-bone/55"
+          style={{ animationDelay: "0.36s" }}
+        >
+          <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em]">
+            <span className="text-gold">★★★★★</span> 5.0 · 400+ Reviews
+          </span>
+          <Sep />
+          <span className="text-[11px] font-bold uppercase tracking-[0.18em]">IICRC Certified</span>
+          <Sep />
+          <span className="text-[11px] font-bold uppercase tracking-[0.18em]">EPA Lead-Safe</span>
+          <Sep />
+          <span className="text-[11px] font-bold uppercase tracking-[0.18em]">
+            Licensed & Insured
+          </span>
         </div>
       </div>
     </section>
-  );
-}
-
-function FloatCard({
-  live,
-  label,
-  title,
-  meta,
-  tone,
-  delay,
-}: {
-  live?: boolean;
-  label: string;
-  title: string;
-  meta: string;
-  tone: "emergency" | "sage" | "gold";
-  delay?: string;
-}) {
-  const dot = { emergency: "bg-emergency", sage: "bg-sage", gold: "bg-gold" }[tone];
-  return (
-    <div
-      className="group glass-dark animate-float rounded-lg border border-bone/10 p-5 shadow-2xl transition-transform hover:-translate-y-0.5"
-      style={{ animationDelay: delay ?? "0s" }}
-    >
-      <div className="flex items-center justify-between">
-        <span className="flex items-center gap-2">
-          <span className={`size-2 rounded-full ${dot} ${live ? "animate-dot" : ""}`} />
-          <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-bone/60">
-            {label}
-          </span>
-        </span>
-        <span className="text-[10px] font-mono text-bone/40">NOW</span>
-      </div>
-      <h3 className="mt-3 font-serif text-lg text-bone">{title}</h3>
-      <p className="mt-1 text-xs text-bone/50">{meta}</p>
-    </div>
   );
 }
 
@@ -309,10 +264,12 @@ function ServicesSection() {
             <div className="reveal-item">
               <Eyebrow>Capabilities</Eyebrow>
             </div>
-            <h2 className="reveal-item mt-5 font-serif text-4xl leading-[1.05] text-ink md:text-6xl">
-              Full-spectrum
-              <br />
-              <em className="italic gold-shimmer">emergency restoration.</em>
+            <h2 className="mt-5 font-serif text-4xl leading-[1.05] text-ink md:text-6xl">
+              <RevealHeading>
+                Full-spectrum
+                <br />
+                <em className="italic gold-shimmer">emergency restoration.</em>
+              </RevealHeading>
             </h2>
           </div>
           <p className="reveal-item max-w-md text-ink/55">
@@ -381,10 +338,12 @@ function BeforeAfterSection() {
           <div className="reveal-item reveal-left">
             <Eyebrow>Proof of Restoration</Eyebrow>
           </div>
-          <h2 className="reveal-item reveal-left mt-5 font-serif text-4xl leading-[1.05] md:text-6xl">
-            From total loss
-            <br />
-            to <em className="italic gold-shimmer">total restoration.</em>
+          <h2 className="mt-5 font-serif text-4xl leading-[1.05] md:text-6xl">
+            <RevealHeading>
+              From total loss
+              <br />
+              to <em className="italic gold-shimmer">total restoration.</em>
+            </RevealHeading>
           </h2>
           <p className="reveal-item reveal-left mt-7 max-w-prose text-lg text-bone/60">
             We don't just clear the damage — we rebuild what mattered. Every project is documented
@@ -456,6 +415,168 @@ function CaseRow({ active, title, meta }: { active?: boolean; title: string; met
   );
 }
 
+/* ───────────────────────── Anatomy of a Response (sticky-scroll story) ───────────────────────── */
+const CHAPTERS = [
+  {
+    time: "12:47 AM",
+    title: "The call comes in.",
+    body: "Sarah's voice was steady but tight — a main line had burst upstairs and water was already past the kitchen baseboards. Our live specialist picked up on the second ring. The crew was on the road inside three minutes.",
+    img: "https://images.unsplash.com/photo-1730860754375-4d028b91171c?w=1600&q=80&auto=format&fit=crop",
+  },
+  {
+    time: "01:34 AM",
+    title: "Crew arrives. Water at two inches.",
+    body: "Forty-seven minutes through Topanga in the middle of the night. The family was awake and pacing. We don't show up in a panic — we show up with a plan, a moisture meter in one hand and an extraction wand in the other.",
+    img: "https://images.unsplash.com/photo-1752643720270-68796fe5f020?w=1600&q=80&auto=format&fit=crop",
+  },
+  {
+    time: "Day 1",
+    title: "Industrial drying begins.",
+    body: "Twenty-two air movers. Four dehumidifiers. Thermal imaging on every wall. We mapped moisture down to the studs and started pulling water out of materials most crews would have torn out the next morning.",
+    img: "https://images.unsplash.com/photo-1726153010445-dbee503a2cae?w=1600&q=80&auto=format&fit=crop",
+  },
+  {
+    time: "Day 5",
+    title: "Demo + rebuild scope finalized.",
+    body: "Insurance signed off in ninety-six hours — because our documentation arrived on the adjuster's desk fully built. Cabinets ordered. Crew scheduled. The family slept in their own home the entire time.",
+    img: "https://images.unsplash.com/photo-1768321916980-7396c5407254?w=1600&q=80&auto=format&fit=crop",
+  },
+  {
+    time: "Day 12",
+    title: "Welcome home.",
+    body: "New cabinets. New flooring. The smell of fresh paint instead of damp drywall. A final walkthrough, a one-year workmanship guarantee in writing — and a family that doesn't have to think about it again.",
+    img: "https://images.unsplash.com/photo-1639405069836-f82aa6dcb900?w=1600&q=80&auto=format&fit=crop",
+  },
+];
+
+function AnatomyOfResponse() {
+  const [active, setActive] = useState(0);
+  const chapterRefs = useRef<(HTMLLIElement | null)[]>([]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = Number((entry.target as HTMLElement).dataset.idx);
+            if (!Number.isNaN(idx)) setActive(idx);
+          }
+        });
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
+    );
+    chapterRefs.current.forEach((el) => {
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section className="relative isolate overflow-clip bg-ink text-bone">
+      <div className="bg-grain pointer-events-none absolute inset-0" />
+      <div className="aurora-ink pointer-events-none absolute inset-0 -z-10">
+        <div className="animate-aurora absolute inset-0" />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-6 pt-28 pb-12 md:pt-36">
+        <Reveal>
+          <div className="mx-auto max-w-2xl text-center">
+            <div className="reveal-item">
+              <Eyebrow tone="gold">Anatomy of a Response</Eyebrow>
+            </div>
+            <h2 className="mt-5 font-serif text-4xl leading-[1.05] md:text-6xl">
+              <RevealHeading>
+                One job,
+                <br />
+                <em className="italic gold-shimmer">told minute by minute.</em>
+              </RevealHeading>
+            </h2>
+            <p className="reveal-item mt-7 text-bone/60">
+              A real water-damage call from Calabasas — twelve days, told the way our crew lived it.
+            </p>
+          </div>
+        </Reveal>
+      </div>
+
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-6 pb-28 md:pb-36 lg:grid-cols-12 lg:gap-16">
+        {/* Sticky image stage — desktop only */}
+        <div className="hidden lg:order-last lg:col-span-5 lg:block">
+          <div className="sticky top-[12vh]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-bone/10 shadow-2xl">
+              {CHAPTERS.map((c, i) => (
+                <img
+                  key={c.time}
+                  src={c.img}
+                  alt={c.title}
+                  className={`absolute inset-0 size-full object-cover transition-all duration-1000 ease-out ${
+                    i === active ? "opacity-100 scale-100" : "opacity-0 scale-105"
+                  }`}
+                />
+              ))}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent" />
+              <div className="absolute inset-x-5 bottom-5 flex items-center justify-between">
+                <span className="font-mono text-xs font-bold tracking-[0.3em] text-gold">
+                  {CHAPTERS[active].time}
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-bone/60">
+                  {String(active + 1).padStart(2, "0")} / {String(CHAPTERS.length).padStart(2, "0")}
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-5 flex items-center gap-3">
+              <div className="relative h-px flex-1 overflow-hidden bg-bone/15">
+                <div
+                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-gold via-gold-soft to-gold transition-all duration-700 ease-out"
+                  style={{ width: `${((active + 1) / CHAPTERS.length) * 100}%` }}
+                />
+              </div>
+              <span className="font-mono text-[10px] font-bold tracking-widest text-bone/40">
+                {active + 1}/{CHAPTERS.length}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Chapters */}
+        <ol className="lg:col-span-7">
+          {CHAPTERS.map((c, i) => (
+            <li
+              key={c.time}
+              ref={(el) => {
+                chapterRefs.current[i] = el;
+              }}
+              data-idx={i}
+              className="flex min-h-[70vh] flex-col justify-center py-8 first:pt-0 lg:min-h-[85vh]"
+            >
+              <img
+                src={c.img}
+                alt={c.title}
+                loading="lazy"
+                className="mb-8 aspect-[4/5] w-full rounded-lg object-cover shadow-2xl lg:hidden"
+              />
+              <div
+                className={`transition-opacity duration-700 ${
+                  i === active ? "opacity-100" : "lg:opacity-30"
+                }`}
+              >
+                <div className="flex items-baseline gap-4">
+                  <span className="font-mono text-xs font-bold tracking-[0.3em] text-gold">
+                    {c.time}
+                  </span>
+                  <span className="h-px flex-1 bg-bone/10" />
+                </div>
+                <h3 className="mt-5 font-serif text-3xl leading-[1.05] md:text-5xl">{c.title}</h3>
+                <p className="mt-6 max-w-lg text-lg leading-relaxed text-bone/70">{c.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 /* ───────────────────────── Process — 6 steps ───────────────────────── */
 const STEPS = [
   {
@@ -505,8 +626,10 @@ function Process() {
           <div className="reveal-item">
             <Eyebrow>How It Works</Eyebrow>
           </div>
-          <h2 className="reveal-item mt-5 font-serif text-4xl text-ink md:text-6xl">
-            A calm path from <em className="italic gold-shimmer">crisis to home.</em>
+          <h2 className="mt-5 font-serif text-4xl text-ink md:text-6xl">
+            <RevealHeading>
+              A calm path from <em className="italic gold-shimmer">crisis to home.</em>
+            </RevealHeading>
           </h2>
           <p className="reveal-item mt-5 text-ink/55">
             Six steps. One accountable family-run team. Every step documented.
@@ -566,10 +689,12 @@ function Insurance() {
           <div className="reveal-item">
             <Eyebrow>Insurance Concierge</Eyebrow>
           </div>
-          <h2 className="reveal-item mt-5 font-serif text-4xl text-ink md:text-6xl">
-            Insurance companies
-            <br />
-            <em className="italic gold-shimmer">we work with.</em>
+          <h2 className="mt-5 font-serif text-4xl text-ink md:text-6xl">
+            <RevealHeading>
+              Insurance companies
+              <br />
+              <em className="italic gold-shimmer">we work with.</em>
+            </RevealHeading>
           </h2>
           <div className="reveal-item mx-auto mt-6 h-px w-16 bg-gold" />
           <p className="reveal-item mt-7 text-ink/60">
@@ -657,9 +782,11 @@ function WhyUs() {
             <div className="reveal-item">
               <Eyebrow>Why First to Respond</Eyebrow>
             </div>
-            <h2 className="reveal-item mt-5 font-serif text-4xl text-ink md:text-6xl">
-              The <em className="italic gold-shimmer">concierge-grade</em> brand the Valley trusts
-              at 2 AM.
+            <h2 className="mt-5 font-serif text-4xl text-ink md:text-6xl">
+              <RevealHeading>
+                The <em className="italic gold-shimmer">concierge-grade</em> brand the Valley trusts
+                at 2 AM.
+              </RevealHeading>
             </h2>
           </div>
           <p className="reveal-item max-w-sm text-ink/55">
@@ -734,10 +861,12 @@ function Team() {
           <div className="reveal-item reveal-right">
             <Eyebrow>Meet the Crews</Eyebrow>
           </div>
-          <h2 className="reveal-item reveal-right mt-5 font-serif text-4xl text-ink md:text-6xl">
-            Real crews. Real homes.
-            <br />
-            <em className="italic gold-shimmer">Real outcomes.</em>
+          <h2 className="mt-5 font-serif text-4xl text-ink md:text-6xl">
+            <RevealHeading>
+              Real crews. Real homes.
+              <br />
+              <em className="italic gold-shimmer">Real outcomes.</em>
+            </RevealHeading>
           </h2>
           <p className="reveal-item reveal-right mt-7 text-lg leading-relaxed text-ink/70">
             We're a family-operated team of IICRC-certified technicians who live in the
@@ -785,8 +914,10 @@ function Testimonials() {
             <div className="reveal-item">
               <Eyebrow>What homeowners say</Eyebrow>
             </div>
-            <h2 className="reveal-item mt-5 font-serif text-4xl text-ink md:text-6xl">
-              <em className="italic gold-shimmer">5.0</em> across 400+ reviews.
+            <h2 className="mt-5 font-serif text-4xl text-ink md:text-6xl">
+              <RevealHeading>
+                <em className="italic gold-shimmer">5.0</em> across 400+ reviews.
+              </RevealHeading>
             </h2>
           </div>
           <div className="reveal-item flex items-center gap-4">
@@ -858,8 +989,10 @@ function ServiceAreas() {
           <div className="reveal-item">
             <Eyebrow>Service Areas</Eyebrow>
           </div>
-          <h2 className="reveal-item mt-5 font-serif text-4xl text-ink md:text-6xl">
-            Serving the <em className="italic gold-shimmer">Valley</em> &amp; beyond.
+          <h2 className="mt-5 font-serif text-4xl text-ink md:text-6xl">
+            <RevealHeading>
+              Serving the <em className="italic gold-shimmer">Valley</em> &amp; beyond.
+            </RevealHeading>
           </h2>
           <p className="reveal-item mt-4 text-ink/55">
             San Fernando Valley · Los Angeles · Ventura County · 25+ cities · 24/7/365
@@ -921,8 +1054,10 @@ function HomeFAQ() {
           <div className="reveal-item">
             <Eyebrow>FAQ</Eyebrow>
           </div>
-          <h2 className="reveal-item mt-5 font-serif text-4xl text-ink md:text-6xl">
-            Answers, <em className="italic gold-shimmer">before</em> you call.
+          <h2 className="mt-5 font-serif text-4xl text-ink md:text-6xl">
+            <RevealHeading>
+              Answers, <em className="italic gold-shimmer">before</em> you call.
+            </RevealHeading>
           </h2>
           <p className="reveal-item mt-5 text-ink/55">
             The questions homeowners ask us most often at 2 AM.

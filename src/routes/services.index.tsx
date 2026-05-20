@@ -50,6 +50,8 @@ function ServicesIndexPage() {
         title="Full-spectrum emergency restoration —"
         highlight="from minute one to move-back day."
         description="Whatever the damage, one accountable team handles mitigation, documentation, insurance coordination, and full reconstruction."
+        bgImage="https://images.unsplash.com/photo-1735447814038-92e736f1c788?w=1920&q=80&auto=format&fit=crop"
+        bgAlt="Restoration service van on a job site"
       >
         <div className="flex flex-col items-stretch gap-3 sm:flex-row">
           <CallButton size="md" />

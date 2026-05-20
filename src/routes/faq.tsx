@@ -52,6 +52,8 @@ function FAQPage() {
         title="Answers,"
         highlight="before you call."
         description="The questions homeowners ask us most often — collected, categorized, and answered honestly. Can't find what you need? Call us. No script."
+        bgImage="https://images.unsplash.com/photo-1765112879694-04d88759cb19?w=1920&q=80&auto=format&fit=crop"
+        bgAlt="Painted question mark on concrete"
       >
         <div className="flex flex-col items-stretch gap-3 sm:flex-row">
           <CallButton size="md" />

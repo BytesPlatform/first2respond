@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import teamDoc from "@/assets/team-doc.jpg";
+import teamDoc from "@/assets/team_photo.webp";
 import teamImg from "@/assets/team.jpg";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import {
@@ -104,6 +104,8 @@ function AboutPage() {
         title="A family that's been showing up"
         highlight="for 25 years."
         description="Born in Reseda. Forged on 2 AM calls. We're a family-run emergency restoration company that treats your worst day like it's our own."
+        bgImage="https://images.unsplash.com/photo-1761227447538-f4e1ec0a9df6?w=1920&q=80&auto=format&fit=crop"
+        bgAlt="Restoration crew in safety vests on site"
       >
         <div className="flex flex-col items-stretch gap-3 sm:flex-row">
           <CallButton size="md" />

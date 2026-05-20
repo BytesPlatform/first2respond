@@ -29,6 +29,8 @@ function ContactPage() {
         title="Tell us what happened."
         highlight="We'll take it from here."
         description="A live emergency specialist answers in under 20 seconds. For active emergencies, call. For estimates and questions, the form below is the fastest way."
+        bgImage="https://images.unsplash.com/photo-1552452518-f921c926b76b?w=1920&q=80&auto=format&fit=crop"
+        bgAlt="Person on a telephone call"
       >
         <div className="flex flex-col items-stretch gap-3 sm:flex-row">
           <CallButton size="md" />

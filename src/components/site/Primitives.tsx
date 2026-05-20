@@ -97,15 +97,33 @@ export function PageHero({
   highlight,
   description,
   children,
+  bgImage,
+  bgAlt,
 }: {
   eyebrow: string;
   title: React.ReactNode;
   highlight?: string;
   description?: string;
   children?: React.ReactNode;
+  bgImage?: string;
+  bgAlt?: string;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-ink text-bone">
+      {bgImage ? (
+        <div className="absolute inset-0 z-0">
+          <img
+            src={bgImage}
+            alt={bgAlt ?? ""}
+            aria-hidden={bgAlt ? undefined : true}
+            className="size-full scale-[1.04] object-cover animate-fade-in"
+            width={1920}
+            height={1280}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/45 to-ink/20" />
+        </div>
+      ) : null}
       <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_30%_20%,oklch(0.66_0.21_38/0.18),transparent_55%),radial-gradient(circle_at_70%_70%,oklch(0.78_0.13_78/0.16),transparent_60%)]" />
       <div className="bg-grain pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-7xl px-6 pt-28 pb-20 md:pt-36 md:pb-28">
